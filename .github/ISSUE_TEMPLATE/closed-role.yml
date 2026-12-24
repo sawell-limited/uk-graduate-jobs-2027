@@ -1,0 +1,35 @@
+name: Report a closed or wrong role
+description: A role on the list is closed, not entry level, in the wrong place, or listed twice.
+title: "Closed or wrong role: "
+labels: ["closed-role"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! The list rebuilds every day and drops roles whose posting has closed, so most reports are fixed by the next update.
+        Want an answer right now? Paste the employer's link into the free [still-open checker](https://sawell.app/is-this-job-still-open?utm_source=github&utm_medium=list&utm_campaign=issue-template).
+  - type: input
+    id: link
+    attributes:
+      label: Role link
+      description: The role's link from the list (sawell.app/jobs/...) or the employer's posting.
+      placeholder: https://sawell.app/jobs/...
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What's wrong?
+      options:
+        - The posting is closed or gone
+        - Not an internship / entry-level role
+        - Wrong location
+        - Listed twice
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else?
+      description: What you saw on the employer's page, if it helps.
